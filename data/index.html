@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>coollights</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="logo">✨ <span id="hostnameTitle">coollights</span> <small>.local</small></div>
+  <div class="header-right">
+    <span id="ipAddr" class="muted"></span>
+    <span id="statusDot" class="dot"></span>
+    <button id="rebootBtn" class="small danger">Reboot</button>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Status</h2>
+    <div id="statusBox" class="grid2"></div>
+  </section>
+
+  <section class="card">
+    <h2>LEDs</h2>
+    <div class="form-row">
+      <label id="ledCountLabel">Count (1-500)</label>
+      <input type="number" id="ledCount" min="1" max="500" value="250">
+      <label>Brightness</label>
+      <input type="range" id="brightness" min="0" max="255" value="128"><span id="brightnessVal">128</span>
+    </div>
+    <div class="form-row">
+      <label>Pin (fixed D2)</label>
+      <input type="number" id="ledPin" min="0" max="16" value="4" disabled title="WS2812B data wire is fixed to NodeMCU D2 (GPIO4) in firmware">
+      <button id="saveLedBtn">Save LEDs</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Effects</h2>
+    <div class="form-row">
+      <select id="effectSelect"></select>
+      <button id="applyEffectBtn" class="primary">Apply</button>
+    </div>
+    <div id="effectParams" class="params"></div>
+    <div class="form-row">
+      <button id="solidQuick" style="background:#ff0000;">Quick Red Test</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>ArtNet</h2>
+    <div class="form-row">
+      <label><input type="checkbox" id="artnetEnabled"> Enabled</label>
+      <label>Universe</label><input type="number" id="artnetUniverse" min="0" max="15" value="0">
+      <label>Mode</label>
+      <select id="artnetMode">
+        <option>RGB</option><option>GRB</option><option>BRG</option><option>BGR</option><option>RBG</option><option>GBR</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>Start Address (0-511)</label><input type="number" id="artnetStart" min="0" max="511" value="0">
+      <label>Timeout ms</label><input type="number" id="artnetTimeout" min="500" max="10000" step="500" value="2500">
+      <button id="saveArtnetBtn">Save ArtNet</button>
+    </div>
+    <div id="artnetStatus" class="muted"></div>
+  </section>
+
+  <section class="card">
+    <h2>System</h2>
+    <div class="form-row">
+      <label>Hostname (xxx.local)</label>
+      <input type="text" id="hostnameInput" placeholder="coollights">
+      <button id="saveHostnameBtn">Save</button>
+    </div>
+    <div class="form-row">
+      <label>WiFi SSID</label><input type="text" id="wifiSSID">
+      <label>WiFi Pass</label><input type="password" id="wifiPass">
+      <button id="saveWifiBtn">Save WiFi (reboot)</button>
+    </div>
+    <div class="form-row">
+      <span class="muted">OTA: <code>pio run -e esp12f -t upload --upload-protocol espota --upload-port coollights.local</code></span>
+      <button id="listFilesBtn">List Files</button>
+    </div>
+    <pre id="filesList" class="log"></pre>
+  </section>
+
+  <section class="card">
+    <h2>Upload Effect (JSON)</h2>
+    <p class="muted">Upload a new effect JSON to /effects/ via FTP (port 21, user esp8266) or here.</p>
+    <input type="file" id="effectFile">
+    <button id="uploadEffectBtn">Upload</button>
+    <pre id="uploadLog" class="log"></pre>
+  </section>
+
+  <section class="card">
+    <h2>Terminal (Telnet alternative via WebSocket)</h2>
+    <div id="term" class="terminal"></div>
+    <div class="form-row">
+      <input type="text" id="termInput" placeholder="type help">
+      <button id="termSend">Send</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <small>coollights v1 - ESP12F - <span id="freeHeap">?</span> heap</small>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
